@@ -1,5 +1,3 @@
-## Introduction
-
 [Azure Service Fabric](https://azure.microsoft.com/en-us/services/service-fabric/)
 is a cluster platform for hosting service-oriented applications.
 It contains a feature-rich orchestration platform which allows you to configure
