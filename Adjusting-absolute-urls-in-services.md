@@ -1,9 +1,9 @@
 The gateway doesn't rewrite absolute URLs which are returned by the target service. 
 Your services therefore must adjust them according to the sent proxy headers.
 
-Typical examples of absolute URLs in APIs are API descriptions like Swagger.
+Typical examples for absolute URLs in APIs are API descriptions like Swagger.
 If you use "Swashbuckle" (Swagger for ASP.NET) you can overwrite the base url
-by setting `c.RootUrl(req => GetRootUrl(req));` with following implementation:
+by setting `c.RootUrl(req => GetRootUrl(req));` with the following implementation:
 
 ```csharp
 private static string GetRootUrl(HttpRequestMessage request)
