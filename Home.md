@@ -1,3 +1,13 @@
+This project contains two main components:
+
+##### C3.ServiceFabric.HttpCommunication
+An implementation of `ICommunicationClient` (part of the Service Fabric SDK) for HTTP. It resolves services and contains the retry logic. Please look at [[Http Communication|Http-Communication]] for details.
+
+##### C3.ServiceFabric.HttpServiceGateway
+The actual gateway, implemented as an ASP.NET Core middleware. Please look at [[Http Gateway|Http-Gateway]] for details.
+
+### Background
+
 [Azure Service Fabric](https://azure.microsoft.com/en-us/services/service-fabric/)
 is a cluster platform for hosting service-oriented applications.
 It contains a feature-rich orchestration platform which allows you to configure,
@@ -37,12 +47,3 @@ communication protocols like WCF or the built-in TCP protocol)
 * You can implement cross-cutting concerns like logging, security at the entry 
 point of your cluster.
 * ...
-
-## What this project does
-
-This project contains two main components:
-
-* `C3.ServiceFabric.HttpCommunication`: An implementation of ICommunicationClient for HTTP
-* `C3.ServiceFabric.HttpServiceGateway`: The gateway, implemented as an ASP.NET Core middleware 
-
-Please look at the corresponding wiki pages for detailed documentation.
