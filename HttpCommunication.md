@@ -13,7 +13,7 @@ You can configure the library through the class `HttpCommunicationOptions`. See 
 * `RetryHttpStatusCodeErrors`: Defines whether certain status codes from the response should be retried. (eg. 500)
 * `MaxRetryCount`: The number of times a service request is retried in case of an error.
 * `MaxRetryBackoffInterval`: The maximum time to wait between two retries.
-* `OperationTimeout`: The maximum amount of time to wait for one single service request. (this value is reset for every retry)
+* `OperationTimeout`: The maximum amount of time to wait for one single service request.
 
 The default behavior is defined in `HttpCommunicationDefaults`:
 * OperationTimeout: 12 seconds
