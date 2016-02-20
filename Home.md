@@ -1,6 +1,6 @@
 [Azure Service Fabric](https://azure.microsoft.com/en-us/services/service-fabric/)
 is a cluster platform for hosting service-oriented applications.
-It contains a feature-rich orchestration platform which allows you to configure
+It contains a feature-rich orchestration platform which allows you to configure,
 on how many nodes your services should run. If a node goes down or if 
 Service Fabric has to reconfigure the service placements, your services are 
 moved to other nodes automatically. Due to this dynamic nature, the cluster 
