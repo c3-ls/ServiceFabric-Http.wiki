@@ -15,6 +15,13 @@ You can configure the library through the class `HttpCommunicationOptions`. See 
 * `MaxRetryBackoffInterval`: The maximum time to wait between two retries.
 * `OperationTimeout`: The maximum amount of time to wait for one single service request. (this value is reset for every retry)
 
+The default behavior is defined in `HttpCommunicationDefaults`:
+* OperationTimeout: 12 seconds
+* MaxRetryCount: 9
+* MaxRetryBackoffInterval: 3 seconds
+
+This means, the gateway will stop after about 2 minutes!
+
 ### How to use
 There is a **sample project** called `HttpDirect` that shows how to use this library.
 
