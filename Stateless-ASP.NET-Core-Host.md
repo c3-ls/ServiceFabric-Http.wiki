@@ -16,8 +16,8 @@ If you want to build ASP.NET Core apps that also hold state, you can NOT use thi
 
 The library will only try to register itself at the Service Fabric cluster when the command line argument `--fabric true` is added. 
 
-If this parameter is added, the library will create the required `FabricRuntime` and it will ask Service Fabric for a valid endpoint url. It will then pass this url to Kestrel.
-If `--fabric true` is not added (or it is set to something other than true), the library will not alter the url. This means, you can either use the application with the Kestrel default port (5000) or you can configure your own port.
+If this parameter is added, the library will create the required `FabricRuntime` and it will ask Service Fabric for a valid endpoint URL. It will then pass this URL to Kestrel.
+If `--fabric true` is not added (or if it is set to something other than true), the library will not alter the URL. This means, you can either use the application with the Kestrel default port (5000) or you can configure your own port.
 
 NOTE: ASP.NET Core apps require Kestrel to run in Service Fabric. It is not possible to use IISIntegration with Service Fabric!
 
@@ -83,7 +83,7 @@ To enable the Service Fabric registration when you publish your app into Service
 </ServiceManifest>
 ```
 
-NOTE: This manifest file assumes that you are using `dotnet cli` based deployments! Hence the .exe file.
+NOTE: This manifest file assumes you are using `dotnet cli` based deployments! Hence the .exe file.
 
 If Visual Studio keeps changing your ServiceManifest.xml on builds, open the corresponding **xproj**-file in a text editor and set `UpdateServiceFabricManifestEnabled` to `false`. (Re-open your solution afterwards to make sure VS uses the most recent version)
 
