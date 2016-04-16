@@ -1,4 +1,4 @@
-The package `C3.ServiceFabric.HttpServiceGateway` contains the actual gateway. It uses the package `C3.ServiceFabric.HttpCommunication` for the communication with the services. Please look at the [[corresponding document|Http-Communication]] in this wiki to learn more about it. It is important to understand that package if you want to change the options related to the communication.
+The package `C3.ServiceFabric.HttpServiceGateway` contains the actual gateway. It uses the package `C3.ServiceFabric.HttpCommunication` for the communication with the services. Please look at the [[corresponding document|HTTP-Communication]] in this wiki to learn more about it. It is important to understand that package if you want to change the options related to the communication.
 
 The gateway is implemented as an ASP.NET Core middleware called `HttpServiceGatewayMiddleware`.
 
@@ -38,10 +38,10 @@ This way, services can adjust their absolute URLs accordingly. See [[this page|A
 You can configure the library through the class `HttpServiceGatewayOptions`. See below for examples.
 
 * `ServiceName`: Name of the service within Service Fabric. (e.g. `fabric:/MyApp/MyService`)
-* `Int64PartitionKeyResolver`: Delegate for resolving Int64 partitioned services.
-* `NamedPartitionKeyResolver`: Delegate for resolving string partitioned services.
+* `ListenerName`: This property must be used to set the HTTP endpoint name if the ServiceManifest.xml contains multiple endpoints. If the service only contains one endpoint, this property is optional.
+* `ServicePartitionKeyResolver`: Delegate for resolving the partition key for partitioned services.
 
-Retry behavior, timeouts and so on are configured through the `HttpCommunicationOptions`-class. Please look at the wiki page [[Http Communication|Http-Communication]] for details.
+Retry behavior, timeouts and so on are configured through the `HttpCommunicationOptions`-class. Please look at the wiki page [[HTTP Communication|HTTP-Communication]] for details.
 
 ## How to use
 
@@ -54,7 +54,7 @@ The package is available on NuGet: `C3.ServiceFabric.HttpServiceGateway`. You ca
 * Visual Studio integration: add the package through the 'Manage NuGet Packages...' dialog (search for `C3.ServiceFabric.HttpServiceGateway`)
 
 #### Add dependency injection services
-This package relies on `C3.ServiceFabric.HttpCommunication` which must be configured in your `Startup.ConfigureServices()` method. Please look at the document [[Http Communication|Http-Communication]] for a detailed explanation.
+This package relies on `C3.ServiceFabric.HttpCommunication` which must be configured in your `Startup.ConfigureServices()` method. Please look at the document [[HTTP Communication|HTTP-Communication]] for a detailed explanation.
 
 If you want to use the HttpCommunicationClient with the default options, just add the following snippet to your `ConfigureServices()` method:
 
@@ -79,7 +79,7 @@ app.RunHttpServiceGateway("fabric:/GatewaySample/HttpServiceService");
 
 app.RunHttpServiceGateway("/service1", "fabric:/GatewaySample/HttpServiceService");
 
-// ... pass an instance of HttpServiceGatewayOptions for more options (e.g. to define the PartitionKeyResolver)
+// ... pass an instance of HttpServiceGatewayOptions for more options (e.g. to define the ServicePartitionKeyResolver)
 
 app.RunHttpServiceGateway("/service", new HttpServiceGatewayOptions
 {
