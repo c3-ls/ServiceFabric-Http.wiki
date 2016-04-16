@@ -7,7 +7,7 @@ An implementation of `ICommunicationClient` (part of the Service Fabric SDK) for
 A HTTP-based gateway, implemented as an ASP.NET Core middleware. Please look at [[HTTP Gateway|HTTP-Gateway]] for details.
 
 ##### C3.ServiceFabric.AspNetCore.StatelessHost
-a hosting library for stateless ASP.NET Core-based Service Fabric services. With this library, it's not required to publish the app to your local Service Fabric cluster whenever you want to start/debug it locally. Instead, you can just 'dotnet run' or 'dotnet watch' your app! This is a huge time saver during development.
+A hosting library for stateless ASP.NET Core-based Service Fabric services. With this library, it's not required to publish the app to your local Service Fabric cluster whenever you want to start/debug it locally. Instead, you can just 'dotnet run' or 'dotnet watch' your app! This is a huge time saver during development.
 
 ### Background
 
