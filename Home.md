@@ -1,10 +1,10 @@
 This project contains two main components:
 
 ##### C3.ServiceFabric.HttpCommunication
-An implementation of `ICommunicationClient` (part of the Service Fabric SDK) for HTTP. It resolves services and contains the retry logic. Please look at [[Http Communication|Http-Communication]] for details.
+An implementation of `ICommunicationClient` (part of the Service Fabric SDK) for HTTP. It resolves services and contains the retry logic. Please look at [[HTTP Communication|HTTP-Communication]] for details.
 
 ##### C3.ServiceFabric.HttpServiceGateway
-The actual gateway, implemented as an ASP.NET Core middleware. Please look at [[Http Gateway|Http-Gateway]] for details.
+The actual gateway, implemented as an ASP.NET Core middleware. Please look at [[HTTP Gateway|HTTP-Gateway]] for details.
 
 ### Background
 
