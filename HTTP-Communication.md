@@ -8,8 +8,6 @@ The package `C3.ServiceFabric.HttpCommunication` can also be used outside of the
 ### Configuration options
 You can configure the library through the class `HttpCommunicationOptions`. See below for examples.
 
-* `DoNotRetryExceptionTypes`: Exception types which should not result in a retry operation. (will be passed to `CommunicationClientFactoryBase`)
-* `ExceptionHandlers`: Defines custom ExceptionHandlers used to handle exceptions in the communication between client and service. (will be passed to `CommunicationClientFactoryBase`)
 * `RetryHttpStatusCodeErrors`: Defines whether certain status codes from the response should be retried. (eg. 500)
 * `MaxRetryCount`: The number of times a service request is retried in case of an error.
 * `MaxRetryBackoffInterval`: The maximum time to wait between two retries.
@@ -56,7 +54,7 @@ services.AddServiceFabricHttpCommunication(options =>
 services.Configure<HttpCommunicationOptions>(Configuration.GetSection("HttpCommunication"));
 services.AddServiceFabricHttpCommunication(options =>
 {
-	options.DoNotRetryExceptionTypes = new[] { typeof(NotSupportedException) };
+	options.RetryHttpStatusCodeErrors = true;
 });
 ```
 
