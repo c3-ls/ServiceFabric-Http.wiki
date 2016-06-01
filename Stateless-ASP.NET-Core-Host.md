@@ -1,4 +1,4 @@
-The current version of the Service Fabric SDK does not contain a project template for ASP.NET Core. The preview version did contain a template for ASP.NET Core RC1, however using it was rather painful because publishing the project into the local cluster took a very long time. Since RC1 was `dnx` based and everything was launched from source code, there have also been many other issues like the 260 character limit in windows and very large deployment packages. 
+The current version of the Service Fabric SDK does not contain a project template for ASP.NET Core. The preview version did contain a template for ASP.NET Core RC1, however using it was rather painful because publishing the project into the local cluster took a very long time. Since RC1 was `dnx` based and everything was launched from source code, there have also been many other issues like the 260 character limit in Windows and very large deployment packages. 
 
 #### What this library does
 
@@ -50,8 +50,6 @@ public static void Main(string[] args)
   }
 }
 ```
-
-Please note that `ServiceFabricWebHostBuilder` calls `UseDefaultHostingConfiguration` internally, so you don't have to do this again in your own code!
 
 ##### Add --fabric true to your ServiceManifest.xml
 
