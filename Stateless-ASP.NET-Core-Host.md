@@ -33,8 +33,6 @@ The package is called `C3.ServiceFabric.AspNetCore.StatelessHost`. You can insta
 * PowerShell: `Install-Package C3.ServiceFabric.AspNetCore.StatelessHost`
 * Visual Studio integration: add the package through the 'Manage NuGet Packages...' dialog (search for `C3.ServiceFabric.AspNetCore.StatelessHost`).
 
-NOTE (2016-04-16): The project is not yet on nuget.org - you can either fork the project or use our internal feed https://www.myget.org/F/c3-oss/api/v3/index.json for testing purposes!
-
 ##### Modify your Main() code
 
 To initialize the library, you just have to use the class `ServiceFabricWebHostBuilder` instead of the default `WebHostBuilder` when you are building your WebHost. It is required to pass the `args` parameter to the class in order for it to determine whether or not to attach the application to the Service Fabric cluster.
