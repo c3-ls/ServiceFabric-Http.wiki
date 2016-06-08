@@ -33,16 +33,6 @@ It also sets a custom header called `X-Forwarded-PathBase` which contains the se
 
 This way, services can adjust their absolute URLs accordingly. See [[this page|Adjusting-absolute-URLs-in-services]] for an example.
 
-### Configuration options
-
-You can configure the library through the class `HttpServiceGatewayOptions`. See below for examples.
-
-* `ServiceName`: Name of the service within Service Fabric. (e.g. `fabric:/MyApp/MyService`)
-* `ListenerName`: This property must be used to set the HTTP endpoint name if the ServiceManifest.xml contains multiple endpoints. If the service only contains one endpoint, this property is optional.
-* `ServicePartitionKeyResolver`: Delegate for resolving the partition key for partitioned services.
-
-Retry behavior, timeouts and so on are configured through the `HttpCommunicationOptions`-class. Please look at the wiki page [[HTTP Communication|HTTP-Communication]] for details.
-
 ## How to use
 
 There is a **sample project** called`samples/HttpGateway` that shows how to use this library.
@@ -53,7 +43,7 @@ The package is available on NuGet: `C3.ServiceFabric.HttpServiceGateway`. You ca
 * PowerShell: `Install-Package C3.ServiceFabric.HttpServiceGateway`
 * Visual Studio integration: add the package through the 'Manage NuGet Packages...' dialog (search for `C3.ServiceFabric.HttpServiceGateway`)
 
-#### Add dependency injection services
+#### Add Service Fabric HTTP Communication
 This package relies on `C3.ServiceFabric.HttpCommunication` which must be configured in your `Startup.ConfigureServices()` method. Please look at the document [[HTTP Communication|HTTP-Communication]] for a detailed explanation.
 
 If you want to use the HttpCommunicationClient with the default options, just add the following snippet to your `ConfigureServices()` method:
@@ -62,37 +52,89 @@ If you want to use the HttpCommunicationClient with the default options, just ad
 services.AddServiceFabricHttpCommunication();
 ```
 
-#### Configure the request pipeline
+Retry behavior, timeouts and so on are configured through the `HttpCommunicationOptions`-class. Please look at the wiki page [[HTTP Communication|HTTP-Communication]] for details.
+
+#### Direct configuration of a single gateway middleware
+
+If you want to configure each service through code or if you need maximum flexibility, you can configure the gateway middleware through the class `HttpServiceGatewayOptions`, which has the following properties: 
+
+* `ServiceName`: Name of the service within Service Fabric. (e.g. `fabric:/MyApp/MyService`)
+* `ListenerName`: This property must be used to set the HTTP endpoint name if the ServiceManifest.xml contains multiple endpoints. If the service only contains one endpoint, this property is optional.
+* `ServicePartitionKeyResolver`: Delegate for resolving the partition key for partitioned services.
 
 The gateway middleware can be added to your request pipeline by calling one of the `RunHttpServiceGateway` extension methods on `IApplicationBuilder` in your `Startup.Configure()`-method:
 
 ```csharp
 // this would forward every request to the service. this way, your application can only handle one service.
-
-app.RunHttpServiceGateway("fabric:/GatewaySample/HttpServiceService");
-
-// ... In most cases however, you would want to serve multiple services in your gateway.
-// Even if you only have one service it is still advisable to serve it on a subfolder
-// to be safe for the future.
+app.RunHttpServiceGateway("fabric:/GatewaySample/HttpService");
 
 // ... this only forwards requests on a certain path. This is the simplest case for non-partitioned services.
-
-app.RunHttpServiceGateway("/service1", "fabric:/GatewaySample/HttpServiceService");
+app.RunHttpServiceGateway("/service1", "fabric:/GatewaySample/HttpService");
 
 // ... pass an instance of HttpServiceGatewayOptions for more options (e.g. to define the ServicePartitionKeyResolver)
-
 app.RunHttpServiceGateway("/service", new HttpServiceGatewayOptions
 {
-	ServiceName = new Uri("fabric:/GatewaySample/HttpServiceService")
+    ServiceName = new Uri("fabric:/GatewaySample/HttpService"),
+    ServicePartitionKeyResolver = (context) =>
+    {
+        string namedPartitionKey = context.Request.Query["partitionKey"];
+        return new ServicePartitionKey(namedPartitionKey);
+    }
 });
 
 // ... if you need to do multiple things within the path branch, you can use app.Map():
-
 app.Map("/service", appBuilder =>
 {
-	appBuilder.RunHttpServiceGateway(new HttpServiceGatewayOptions
-	{
-		ServiceName = new Uri("fabric:/GatewaySample/HttpServiceService")
-	});
+    appBuilder.RunHttpServiceGateway(new HttpServiceGatewayOptions
+    {
+        ServiceName = new Uri("fabric:/GatewaySample/HttpService")
+    });
 });
 ```
+
+#### IConfiguration based configuration for multiple gateway middleware instances
+
+The gateway can also be configured through a `Microsoft.Extensions.Configuration`-based mechanism. This allows you to read the configuration for multiple services from e.g. a file.
+
+This mechanism offers the following configuration options for each service:
+
+* `PathMatch`: The path on the gateway that should be used for forwarding requests to the service.
+* `ServiceName`: Name of the service within Service Fabric. (e.g. `fabric:/MyApp/MyService`)
+* `ListenerName`: This property must be used to set the HTTP endpoint name if the ServiceManifest.xml contains multiple endpoints. If the service only contains one endpoint, this property is optional.
+
+A corresponding JSON-file example would be:
+
+```json
+{
+  "GatewayServices": [
+    {
+      "PathMatch": "/some-service1",
+      "ServiceName": "fabric:/MyApp/SomeService1"
+    },
+    {
+      "PathMatch": "/some-service2",
+      "ServiceName": "fabric:/MyApp/SomeService2",
+      "ListenerName": "OwinListener"
+    }
+  ]
+}
+```
+
+In this case, the gateway middleware can be added to your request pipeline by calling one of the `RunHttpServiceGateways` extension methods on `IApplicationBuilder` in your `Startup.Configure()`-method:
+
+```csharp
+// this configures one or many gateway instances based on the Configuration system (e.g. file-based).
+app.RunHttpServiceGateways(Configuration.GetSection("GatewayServices"));
+
+// this configures one or many gateway instances based on a list of configuration entries.
+var services = new List<HttpServiceGatewayConfigurationEntry>
+{
+    new HttpServiceGatewayConfigurationEntry("/another-service1", "fabric:/MyApp/AnotherService1"),
+    new HttpServiceGatewayConfigurationEntry("/another-service2", "fabric:/MyApp/AnotherService2", "OwinListener")
+};
+app.RunHttpServiceGateways(services);
+```
+
+#### "HttpGateway" sample project
+
+Have a look at the [HttpGateway](https://github.com/c3-ls/ServiceFabric-Http/tree/master/samples/HttpGateway)-sample project for a working example of this library.
