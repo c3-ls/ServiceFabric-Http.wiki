@@ -102,7 +102,9 @@ This mechanism offers the following configuration options for each service:
 * `ServiceName`: Name of the service within Service Fabric. (e.g. `fabric:/MyApp/MyService`)
 * `ListenerName`: This property must be used to set the HTTP endpoint name if the ServiceManifest.xml contains multiple endpoints. If the service only contains one endpoint, this property is optional.
 
-A corresponding JSON-file example would be:
+Note that this mechanism doesn't allow you to specify a `ServicePartitionKeyResolver` since this must be a delegate. If you need this, use the `RunHttpServiceGateway` extension methods.
+
+An example JSON-file for this IConfiguration-based setup would be:
 
 ```json
 {
