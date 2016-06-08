@@ -44,6 +44,7 @@ public static void Main(string[] args)
   {
     builder
       .UseKestrel()
+      .UseContentRoot(Directory.GetCurrentDirectory())
       .UseStartup<Startup>()
       .Build()
       .Run();
