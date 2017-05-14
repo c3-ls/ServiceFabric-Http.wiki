@@ -1,16 +1,14 @@
-The current version of the Service Fabric SDK does not contain a project template for ASP.NET Core. The preview version did contain a template for ASP.NET Core RC1, however using it was rather painful because publishing the project into the local cluster took a very long time. Since RC1 was `dnx` based and everything was launched from source code, there have also been many other issues like the 260 character limit in Windows and very large deployment packages. 
-
 #### What this library does
 
-`C3.ServiceFabric.AspNetCore.StatelessHost` allows you to host **stateless** ASP.NET Core RC2+ services in Service Fabric. The main feature of this library is, that the **Service Fabric registration** on application startup **is optional**! This means, you can run/debug your application without ever having to publish it into your local development cluster. 
+`C3.ServiceFabric.AspNetCore.StatelessHost` allows you to host **stateless** ASP.NET Core services in Service Fabric. The main feature of this library is, that the **Service Fabric registration** on application startup **is optional**! This means, you can run/debug your application without ever having to publish it into your local development cluster. 
 
-This also means you can keep using tools like `dotnet watch` (or the old `dnx-watch`), which is a huge productivty boost!
+This also means you can keep using tools like `dotnet watch`, which is a huge productivty boost!
 
 *This feature makes this library a perfect fit if you are building a stateless gateway, a stateless Web API or a stateless web frontend!*
 
 #### What if I want to build a *stateful* ASP.NET Core service?
 
-If you want to build ASP.NET Core apps that also hold state, you can NOT use this library. Instead, you can use e.g. [weidazhao's Microsoft.ServiceFabric.AspNetCore.Hosting](https://github.com/weidazhao/Hosting). It allows you to combine your ASP.NET Core project with all other types of Service Fabric services.
+Have a look at [Azure/service-fabric-aspnetcore](https://github.com/Azure/service-fabric-aspnetcore) and [the  documentation](https://docs.microsoft.com/en-us/azure/service-fabric/service-fabric-reliable-services-communication-aspnetcore) for the official ASP.NET Core hosting projects. They allow you to combine your ASP.NET Core project with all other types of Service Fabric services.
 
 #### How it works
 
@@ -19,7 +17,7 @@ The library will only try to register itself at the Service Fabric cluster when 
 If this parameter is added, the library will create the required `FabricRuntime` and it will ask Service Fabric for a valid endpoint URL. It will then pass this URL to Kestrel.
 If `--fabric true` is not added (or if it is set to something other than true), the library will not alter the URL. This means, you can either use the application with the Kestrel default port (5000) or you can configure your own port.
 
-NOTE: ASP.NET Core apps require Kestrel to run in Service Fabric. It is not possible to use IISIntegration with Service Fabric!
+NOTE: ASP.NET Core apps require Kestrel or WebListener to run in Service Fabric. It is not possible to use IISIntegration with Service Fabric!
 
 #### How to use the library
 
@@ -27,11 +25,7 @@ The sample projects `HttpGateway` and `HttpService` use this library, so please 
 
 ##### Install the package
 
-The package is called `C3.ServiceFabric.AspNetCore.StatelessHost`. You can install the package through various ways:
-
-* project.json: Add the package `C3.ServiceFabric.AspNetCore.StatelessHost` to the `dependencies` section.
-* PowerShell: `Install-Package C3.ServiceFabric.AspNetCore.StatelessHost`
-* Visual Studio integration: add the package through the 'Manage NuGet Packages...' dialog (search for `C3.ServiceFabric.AspNetCore.StatelessHost`).
+The package is called `C3.ServiceFabric.AspNetCore.StatelessHost` and is available on NuGet.org.
 
 ##### Modify your Main() code
 
@@ -80,9 +74,7 @@ To enable the Service Fabric registration when you publish your app into Service
 </ServiceManifest>
 ```
 
-NOTE: This manifest file assumes you are using `dotnet cli` based deployments! Hence the .exe file.
-
-If Visual Studio keeps changing your ServiceManifest.xml on builds, open the corresponding **xproj**-file in a text editor and set `UpdateServiceFabricManifestEnabled` to `false`. (Re-open your solution afterwards to make sure VS uses the most recent version)
+If Visual Studio keeps changing your ServiceManifest.xml on builds, open the corresponding **csproj**-file in a text editor and set `UpdateServiceFabricManifestEnabled` to `false`. (Re-open your solution afterwards to make sure VS uses the most recent version)
 
 #### Troubleshooting
 
@@ -99,7 +91,7 @@ Now listening on: http://localhost:5000
 
 If you run the application in Service Fabric, you don't see the console output. However, as you can see in the ServiceManifest.xml above, it contains a `ConsoleRedirection` section. This means, Service Fabric will store all output in a log file. 
 
-You can find these log files here: C:\SfDevCluster\Data\_App\_Node.**X**\\**ApplicationTypeFolder**\log (look at the Service Fabric Explorer to find the actual node your app is running on)
+You can find these log files here: `C:\SfDevCluster\Data\_App\_Node_<X>\<ApplicationTypeFolder>\log` (look at the Service Fabric Explorer to find the actual node your app is running on)
 
 This should show you an output like this:
 
