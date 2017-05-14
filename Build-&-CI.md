@@ -17,11 +17,11 @@ the samples use the StatelessHost-project - refer to [[the documentation|Statele
 `build.ps1` starts the [psake](https://github.com/psake/psake) based build process. The build script contains the following steps:
   * init: validate parameters
   * clean: empty/create "artifacts" folder
-  * dotnetInstall: installs the latest ".NET Core SDK" (dotnet cli) if it is not yet installed (this is required if the build server (e.g. AppVeyor) does not have it installed)
-  * dotnetRestore: runs `dotnet restore` on all projects specified in the global.json file
-  * dotnetBuild: runs `dotnet build` on all projects. This uses a loop because there is not yet a good way to compile a whole solution
-  * dotnetTest: just a placeholder in case I ever find the time to write some tests :-)
-  * packageNuget: not required for running the Service Fabric samples. We need this to deploy our NuGet-packages. This just shows how you could use this in your own projects. It runs `dotnet pack`
+  * dotnet-install: installs the latest ".NET Core SDK" if it is not yet installed (this is required if the build server (e.g. AppVeyor) does not have it installed)
+  * dotnet-restore: runs `dotnet restore` on on the solution.
+  * dotnet-build: runs `dotnet build` on the solution.
+  * dotnet-test: just a placeholder in case I ever find the time to write some tests :-)
+  * dotnet-pack: not required for running the Service Fabric samples. We need this to deploy our NuGet-packages. This just shows how you could use this in your own projects. It runs `dotnet pack`
   * **packageServiceFabric**: That's the important one! It creates the folder structure required by Service Fabric to do the deployment. (application folder which contains `ApplicationManifest.xml`, a folder for each service which contains the `ServiceManifest.xml` and the application in a "Code" folder)
     * it looks up the service fabric application (GatewaySample in this case) to get all referenced services (HttpGateway, HttpService in this case). 
     * For every service, it runs `dotnet publish` to move the application to the `Code` folder in the service output folder
