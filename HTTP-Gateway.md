@@ -38,10 +38,7 @@ This way, services can adjust their absolute URLs accordingly. See [[this page|A
 There is a **sample project** called`samples/HttpGateway` that shows how to use this library.
 
 #### Install the package
-The package is available on NuGet: `C3.ServiceFabric.HttpServiceGateway`. You can install the package through various ways:
-* project.json: Add the package `C3.ServiceFabric.HttpServiceGateway` to the `dependencies` section
-* PowerShell: `Install-Package C3.ServiceFabric.HttpServiceGateway`
-* Visual Studio integration: add the package through the 'Manage NuGet Packages...' dialog (search for `C3.ServiceFabric.HttpServiceGateway`)
+The package is available on NuGet: `C3.ServiceFabric.HttpServiceGateway`.
 
 #### Add Service Fabric HTTP Communication
 This package relies on `C3.ServiceFabric.HttpCommunication` which must be configured in your `Startup.ConfigureServices()` method. Please look at the document [[HTTP Communication|HTTP-Communication]] for a detailed explanation.
